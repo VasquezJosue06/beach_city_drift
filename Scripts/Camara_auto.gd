@@ -28,7 +28,8 @@ func _physics_process(delta: float) -> void:
 	var posicion_destino: Vector3 = vehiculo_objetivo.global_position + Vector3(0, altura_camara, 0)
 	
 	# Movemos la cámara suavemente desde su posición actual hacia el destino usando interpolación lineal (lerp)
-	global_position = global_position.lerp(posicion_destino, velocidad_seguimiento * delta)
+	var respuesta_posicion := 1.0 - exp(-velocidad_seguimiento * delta)
+	global_position = global_position.lerp(posicion_destino, respuesta_posicion)
 	
 	# --- 2. SEGUIMIENTO DE ROTACIÓN ---
 	# Obtenemos hacia dónde está mirando el auto horizontalmente (eje Y)
@@ -39,7 +40,8 @@ func _physics_process(delta: float) -> void:
 		rotacion_horizontal_destino += PI
 	
 	# Giramos suavemente en horizontal usando lerp_angle (evita giros bruscos al cruzar los 360 grados)
-	global_rotation.y = lerp_angle(global_rotation.y, rotacion_horizontal_destino, velocidad_giro * delta)
+	var respuesta_giro := 1.0 - exp(-velocidad_giro * delta)
+	global_rotation.y = lerp_angle(global_rotation.y, rotacion_horizontal_destino, respuesta_giro)
 	
 	# Aplicamos el ángulo de inclinación fijo hacia abajo para ver el auto y el camino
 	global_rotation_degrees.x = angulo_inclinacion
