@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://4n5e3ekw6aoj"
+path="res://.godot/imported/Free Sample-14.obj-4b1904005a15fdc91449ead4ac330a56.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Free Sample-14.obj-4b1904005a15fdc91449ead4ac330a56.mesh"]
+
+source_file="res://assets/Free Sample/Free Sample-14.obj"
+dest_files=["res://.godot/imported/Free Sample-14.obj-4b1904005a15fdc91449ead4ac330a56.mesh", "res://.godot/imported/Free Sample-14.obj-4b1904005a15fdc91449ead4ac330a56.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

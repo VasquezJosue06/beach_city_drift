@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bu2v3j3sfacjj"]
+
+[ext_resource type="ArrayMesh" uid="uid://cwdhkeho23r20" path="res://assets/road pack/obj/intersectionRoad.obj" id="1_ugvsm"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ugvsm"]
+points = PackedVector3Array(-16.404533, 0, -33.61439, -21.099558, 0, -28.919367, -16.404533, 0.597126, -33.61439, 2.3838444, 0, -33.61439, -21.099558, 0.597126, -28.919367, -21.099558, 0, -10.130993, 2.3838444, 0.597126, -33.61439, 7.081627, 0, -28.919367, -21.099558, 0.597126, -10.130993, -16.404533, 0, -5.4332085, 7.081627, 0.597126, -28.919367, 7.081627, 0, -10.130993, -16.404533, 0.597126, -5.4332085, 2.3838444, 0, -5.4332085, 7.081627, 0.597126, -10.130993, 2.3838444, 0.597126, -5.4332085)
+
+[node name="IntersectionRoad" type="MeshInstance3D" unique_id=159235433]
+mesh = ExtResource("1_ugvsm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=69068608]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1979746933]
+shape = SubResource("ConvexPolygonShape3D_ugvsm")

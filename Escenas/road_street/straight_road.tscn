@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ci40kkwkrehgn"]
+
+[ext_resource type="ArrayMesh" uid="uid://b55m6bap7nudm" path="res://assets/road pack/obj/straightRoad.obj" id="1_s0yt3"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s0yt3"]
+points = PackedVector3Array(9.393729, 0.597126, -38.303604, -9.393729, 0.597126, -38.303604, 9.393729, 0, -38.303604, 9.391891, 0.597126, -66.48479, -9.393729, 0, -38.303604, -9.393729, 0.597126, -66.48479, 9.391891, 0, -66.48479, -9.393729, 0, -66.48479)
+
+[node name="StraightRoad" type="MeshInstance3D" unique_id=234713726]
+mesh = ExtResource("1_s0yt3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=225684209]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=296104570]
+shape = SubResource("ConvexPolygonShape3D_s0yt3")

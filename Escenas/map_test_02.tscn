@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://ce6ompyrxudjf"]
+
+[ext_resource type="PackedScene" uid="uid://rwxteq6y18c8" path="res://Escenas/road_street/curved_road.tscn" id="3_38b48"]
+[ext_resource type="PackedScene" uid="uid://b5lbnhsegg4wv" path="res://Escenas/cars/classic_sedan_body.tscn" id="3_k5ueh"]
+[ext_resource type="PackedScene" uid="uid://cjylbhg5fidbl" path="res://Escenas/cars/Sport_Coupe_Body.tscn" id="4_enpb0"]
+[ext_resource type="PackedScene" uid="uid://bfbj4srqyeb04" path="res://Escenas/cars/city_hatchback_body.tscn" id="4_jkb40"]
+[ext_resource type="PackedScene" uid="uid://d4bigdkufxq0l" path="res://Escenas/Camara.tscn" id="5_38b48"]
+[ext_resource type="PackedScene" uid="uid://bu2v3j3sfacjj" path="res://Escenas/road_street/intersection_road.tscn" id="6_5obsl"]
+[ext_resource type="PackedScene" uid="uid://ci40kkwkrehgn" path="res://Escenas/road_street/straight_road.tscn" id="6_k5ueh"]
+
+[node name="Node3D" type="Node3D" unique_id=846823287]
+
+[node name="SpringArm3D" parent="." unique_id=1569029711 node_paths=PackedStringArray("vehiculo_objetivo") instance=ExtResource("5_38b48")]
+vehiculo_objetivo = NodePath("../City_Hatchback_Body")
+velocidad_seguimiento = 2.5
+velocidad_giro = 1.5
+angulo_inclinacion = -20.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1689082875]
+transform = Transform3D(-0.94261175, -0.045508713, 0.33077505, 0.30574673, 0.28044698, 0.90987283, -0.134172, 0.9587902, -0.25043848, 0, 8.294297, 0)
+light_color = Color(1, 1, 0.9019608, 1)
+light_angular_distance = 20.0
+shadow_enabled = true
+
+[node name="City_Hatchback_Body" parent="." unique_id=2054450148 instance=ExtResource("4_jkb40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.498, 2, -8)
+
+[node name="Classic_Sedan_Body" parent="." unique_id=404331500 instance=ExtResource("3_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.853, 2, 0)
+
+[node name="Sport_Coupe_Body" parent="." unique_id=970374869 instance=ExtResource("4_enpb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.804, 2, 0)
+
+[node name="street" type="Node3D" parent="." unique_id=1305933203]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CurvedRoad" parent="street" unique_id=1384634102 instance=ExtResource("3_38b48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.009348, 0, -16.549324)
+
+[node name="CurvedRoad2" parent="street" unique_id=1332911522 instance=ExtResource("3_38b48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.29245, 0, 80.67303)
+
+[node name="CurvedRoad3" parent="street" unique_id=154060274 instance=ExtResource("3_38b48")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.4030037, 0, 77.46358)
+
+[node name="CurvedRoad4" parent="street" unique_id=2021582419 instance=ExtResource("3_38b48")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 84.569725, 0, -119.72719)
+
+[node name="CurvedRoad6" parent="street" unique_id=388328970 instance=ExtResource("3_38b48")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.298859, 0, -116.616135)
+
+[node name="CurvedRoad5" parent="street" unique_id=1027004083 instance=ExtResource("3_38b48")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.9133453, 0, -22.691326)
+
+[node name="StraightRoad" parent="street" unique_id=234713726 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.009348, 0, 4.6327286)
+
+[node name="StraightRoad17" parent="street" unique_id=1774042321 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.81917, 0, -1.0036392)
+
+[node name="StraightRoad8" parent="street" unique_id=1636271254 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.009348, 0, -23.66983)
+
+[node name="StraightRoad16" parent="street" unique_id=1437488432 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.7754, 0, -29.211174)
+
+[node name="StraightRoad2" parent="street" unique_id=1397522877 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.009348, 0, 61.15869)
+
+[node name="StraightRoad11" parent="street" unique_id=2087838040 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.40858, 0, 73.472946)
+
+[node name="StraightRoad13" parent="street" unique_id=489318814 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.40858, 0, 73.472946)
+
+[node name="StraightRoad12" parent="street" unique_id=1785306484 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.40858, 0, 98.25214)
+
+[node name="StraightRoad7" parent="street" unique_id=936286313 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.009348, 0, 89.16682)
+
+[node name="StraightRoad3" parent="street" unique_id=979627533 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.196653, 0, -19.470463)
+
+[node name="StraightRoad10" parent="street" unique_id=43103593 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.52268, 0, 77.69818)
+
+[node name="StraightRoad5" parent="street" unique_id=521467739 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.585772, 0, -19.470463)
+
+[node name="StraightRoad9" parent="street" unique_id=939816333 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.148077, 0, 77.6315)
+
+[node name="StraightRoad4" parent="street" unique_id=888406521 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 73.33102, 0, -19.470463)
+
+[node name="StraightRoad14" parent="street" unique_id=1737772653 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 80.33812, 0, -116.52399)
+
+[node name="StraightRoad6" parent="street" unique_id=238629780 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 101.27044, 0, -19.470463)
+
+[node name="StraightRoad15" parent="street" unique_id=1260019416 instance=ExtResource("6_k5ueh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 101.27044, 0, -116.53684)
+
+[node name="IntersectionRoad" parent="street" unique_id=159235433 instance=ExtResource("6_5obsl")]

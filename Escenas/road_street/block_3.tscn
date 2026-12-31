@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgaspkoinynrl"]
+
+[ext_resource type="ArrayMesh" uid="uid://cwfqhjhneqddc" path="res://assets/road pack/obj/block3.obj" id="1_mokh8"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mokh8"]
+points = PackedVector3Array(-128.9694, 0.171369, -75.67433, -128.9694, 0.171369, -52.941696, -128.9694, 0.6518421, -75.67433, -63.17177, 0.171369, -75.67433, -128.9694, 0.6518421, -52.941696, -63.17177, 0.171369, -52.941696, -127.14026, 1.0459294, -74.24798, -63.17177, 0.6518421, -75.67433, -127.14026, 1.0459294, -54.370274, -63.17177, 0.6518421, -52.941696, -65.007355, 1.0459294, -74.24798, -65.007355, 1.0459294, -54.370274)
+
+[node name="Block3" type="MeshInstance3D" unique_id=948749959]
+mesh = ExtResource("1_mokh8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=848459407]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1896114678]
+shape = SubResource("ConvexPolygonShape3D_mokh8")
