@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c42xnrhvxvjf2"]
 
 [ext_resource type="PackedScene" uid="uid://bfbj4srqyeb04" path="res://Escenas/cars/city_hatchback_body.tscn" id="1_lmsew"]
-[ext_resource type="Script" uid="uid://cm1cbjga27kpm" path="res://Scripts/Camara_auto.gd" id="2_5mtqw"]
+[ext_resource type="PackedScene" uid="uid://d4bigdkufxq0l" path="res://Escenas/Camara.tscn" id="2_5mtqw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6x70"]
 
@@ -38,12 +38,7 @@ light_color = Color(1, 1, 0.9019608, 1)
 light_angular_distance = 20.0
 shadow_enabled = true
 
-[node name="City_Hatchback_Body" parent="." unique_id=2054450148 instance=ExtResource("1_lmsew")]
-
-[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=494088697 node_paths=PackedStringArray("vehiculo_objetivo")]
-spring_length = 4.0
-script = ExtResource("2_5mtqw")
+[node name="SpringArm3D" parent="." unique_id=1569029711 node_paths=PackedStringArray("vehiculo_objetivo") instance=ExtResource("2_5mtqw")]
 vehiculo_objetivo = NodePath("../City_Hatchback_Body")
 
-[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=26445536]
-current = true
+[node name="City_Hatchback_Body" parent="." unique_id=2054450148 instance=ExtResource("1_lmsew")]

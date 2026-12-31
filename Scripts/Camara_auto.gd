@@ -1,50 +1,60 @@
+# Camera3D debe ser hijo directo de este SpringArm3D para que use la forma
+# de colisión de la cámara en vez de un raycast simple.
 extends SpringArm3D
 
-# --- VARIABLES CONFIGURABLES EN EL INSPECTOR ---
-@export var vehiculo_objetivo: Node3D # El nodo del auto que la cámara debe seguir
-@export var velocidad_seguimiento: float = 10.0 # Qué tan rápido alcanza la cámara al auto al acelerar
-@export var velocidad_giro: float = 5.0 # Qué tan rápido gira la cámara detrás del auto en las curvas
-@export var altura_camara: float = 1.7 # Altura en metros respecto al centro del auto
-@export var angulo_inclinacion: float = -18.0 # Inclinación vertical en grados (negativo = mirar hacia abajo)
-@export var invertir_orientacion: bool = false # Actívalo si la cámara queda mirando el frente del auto en vez de atrás
+@export_group("Objetivo")
+@export var vehiculo_objetivo: Node3D ## Nodo del auto que seguirá la cámara. Asigna aquí el VehicleBody3D.
+
+@export_group("Seguimiento")
+@export_range(0.0, 30.0, 0.1) var velocidad_seguimiento: float = 10.0 ## Rapidez con la que la cámara alcanza la posición detrás del auto.
+@export_range(0.0, 20.0, 0.1) var velocidad_giro: float = 5.0 ## Rapidez con la que la cámara gira para seguir la orientación del auto.
+@export var altura_camara: float = 1.7 ## Altura de la cámara sobre el origen del auto, en metros.
+@export_range(-45.0, 0.0, 0.5) var angulo_inclinacion: float = -18.0 ## Inclinación vertical de la cámara, en grados. Valores más negativos miran más hacia abajo.
+@export var invertir_orientacion: bool = false ## Actívalo si la cámara queda delante del auto en vez de detrás.
 
 
-# Esta función se ejecuta una sola vez cuando inicia el juego
 func _ready() -> void:
-	# Si el vehículo tiene colisiones físicas, le decimos al SpringArm que lo ignore
-	# para evitar que la cámara choque contra el propio techo o carrocería del auto
-	if vehiculo_objetivo and vehiculo_objetivo is CollisionObject3D:
+	if not is_instance_valid(vehiculo_objetivo):
+		push_warning("Camara_auto necesita un nodo objetivo asignado.")
+		set_physics_process(false)
+		return
+
+	# Elimina el coche del barrido de colisión del SpringArm3D.
+	if vehiculo_objetivo is PhysicsBody3D:
 		add_excluded_object(vehiculo_objetivo.get_rid())
 
+	# Coloca la cámara detrás del coche desde el primer frame, sin barrer desde el origen.
+	global_position = _posicion_objetivo()
+	global_rotation = Vector3(
+		deg_to_rad(angulo_inclinacion),
+		_rotacion_horizontal_objetivo(),
+		0.0
+	)
 
-# Esta función se ejecuta en cada paso de la física (ideal para seguir objetos en movimiento)
+
 func _physics_process(delta: float) -> void:
-	# Si no hay ningún auto asignado en el Inspector, detenemos el código para evitar errores
-	if not vehiculo_objetivo:
+	if not is_instance_valid(vehiculo_objetivo):
 		return
-	
-	# --- 1. SEGUIMIENTO DE POSICIÓN ---
-	# Calculamos el punto exacto donde debería estar el soporte de la cámara (posición del auto + altura)
-	var posicion_destino: Vector3 = vehiculo_objetivo.global_position + Vector3(0, altura_camara, 0)
-	
-	# Movemos la cámara suavemente desde su posición actual hacia el destino usando interpolación lineal (lerp)
+
+	# Interpolación exponencial: mantiene una respuesta consistente con el paso de física.
 	var respuesta_posicion := 1.0 - exp(-velocidad_seguimiento * delta)
-	global_position = global_position.lerp(posicion_destino, respuesta_posicion)
-	
-	# --- 2. SEGUIMIENTO DE ROTACIÓN ---
-	# Obtenemos hacia dónde está mirando el auto horizontalmente (eje Y)
-	var rotacion_horizontal_destino: float = vehiculo_objetivo.global_rotation.y
-	
-	# Si activaste la casilla de invertir orientación, giramos 180 grados (PI radianes)
-	if invertir_orientacion:
-		rotacion_horizontal_destino += PI
-	
-	# Giramos suavemente en horizontal usando lerp_angle (evita giros bruscos al cruzar los 360 grados)
+	global_position = global_position.lerp(_posicion_objetivo(), respuesta_posicion)
+
 	var respuesta_giro := 1.0 - exp(-velocidad_giro * delta)
-	global_rotation.y = lerp_angle(global_rotation.y, rotacion_horizontal_destino, respuesta_giro)
-	
-	# Aplicamos el ángulo de inclinación fijo hacia abajo para ver el auto y el camino
-	global_rotation_degrees.x = angulo_inclinacion
-	
-	# Bloqueamos la inclinación lateral (eje Z) en 0 para que la cámara nunca se vuelque ni maree si el auto se inclina
-	global_rotation.z = 0.0
+	var giro_suave := lerp_angle(
+		global_rotation.y,
+		_rotacion_horizontal_objetivo(),
+		respuesta_giro
+	)
+	global_rotation = Vector3(deg_to_rad(angulo_inclinacion), giro_suave, 0.0)
+
+
+func _posicion_objetivo() -> Vector3:
+	return vehiculo_objetivo.global_position + Vector3.UP * altura_camara
+
+
+func _rotacion_horizontal_objetivo() -> float:
+	var giro_objetivo := vehiculo_objetivo.global_rotation.y
+	if invertir_orientacion:
+		giro_objetivo += PI
+	return giro_objetivo
