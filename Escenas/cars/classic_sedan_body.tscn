@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://b5lbnhsegg4wv"]
 
+[ext_resource type="Script" uid="uid://sks2sqs4d0c" path="res://Scripts/cars/vehicle_controller.gd" id="1_vehicle_controller"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cgep8"]
 resource_name = "Mat_Paint_Silver"
 cull_mode = 2
@@ -263,6 +265,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6gwbd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rh30d"]
+size = Vector3(1.8712, 1.214, 4.7799997)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_msxov"]
 resource_name = "Mat_Tire_Rubber"
@@ -701,43 +706,69 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cjjet")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5f1d3"]
-size = Vector3(1.7080078, 1.1348381, 4.7714844)
-
 [node name="Classic_Sedan_Body" type="VehicleBody3D" unique_id=404331500]
+mass = 900.0
+script = ExtResource("1_vehicle_controller")
+giro_maximo = 0.46
+fuerza_motor = 300.0
+agarre_trasero = 1.35
 
 [node name="Classic_Sedan_Body" type="MeshInstance3D" parent="." unique_id=1092744122]
 mesh = SubResource("ArrayMesh_rcla0")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2134750216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81299996, 0)
+shape = SubResource("BoxShape3D_rh30d")
+
 [node name="Wheel_FL" type="VehicleWheel3D" parent="." unique_id=1373660040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8000001, 0.32, -1.3999999)
+use_as_steering = true
 wheel_radius = 0.321
+wheel_friction_slip = 1.35
+suspension_stiffness = 40.0
+suspension_max_force = 6000.0
+damping_compression = 0.85
+damping_relaxation = 1.05
 
 [node name="Classic_Sedan_Wheel_FL" type="MeshInstance3D" parent="Wheel_FL" unique_id=1957026653]
 mesh = SubResource("ArrayMesh_u0xi0")
 
 [node name="Wheel_FR" type="VehicleWheel3D" parent="." unique_id=1250660595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, 0.32, -1.4000001)
+use_as_steering = true
 wheel_radius = 0.321
+wheel_friction_slip = 1.35
+suspension_stiffness = 40.0
+suspension_max_force = 6000.0
+damping_compression = 0.85
+damping_relaxation = 1.05
 
 [node name="Classic_Sedan_Wheel_FR" type="MeshInstance3D" parent="Wheel_FR" unique_id=1596469821]
 mesh = SubResource("ArrayMesh_frdor")
 
 [node name="Wheel_RL" type="VehicleWheel3D" parent="." unique_id=748193246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.32, 1.36)
+use_as_traction = true
 wheel_radius = 0.321
+wheel_friction_slip = 1.15
+suspension_stiffness = 40.0
+suspension_max_force = 6000.0
+damping_compression = 0.85
+damping_relaxation = 1.05
 
 [node name="Classic_Sedan_Wheel_RL" type="MeshInstance3D" parent="Wheel_RL" unique_id=1574287879]
 mesh = SubResource("ArrayMesh_bg0qt")
 
 [node name="Wheel_RR" type="VehicleWheel3D" parent="." unique_id=2107196116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7999999, 0.32, 1.3600001)
+use_as_traction = true
 wheel_radius = 0.321
+wheel_friction_slip = 1.15
+suspension_stiffness = 40.0
+suspension_max_force = 6000.0
+damping_compression = 0.85
+damping_relaxation = 1.05
 
 [node name="Classic_Sedan_Wheel_RR" type="MeshInstance3D" parent="Wheel_RR" unique_id=1278798699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0, 0)
 mesh = SubResource("ArrayMesh_tveh8")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1510774792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88271666, 0)
-shape = SubResource("BoxShape3D_5f1d3")

@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://cjylbhg5fidbl"]
 
+[ext_resource type="Script" uid="uid://sks2sqs4d0c" path="res://Scripts/cars/vehicle_controller.gd" id="1_vehicle_controller"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp1rg"]
 resource_name = "Mat_Paint_Crimson"
 cull_mode = 2
@@ -232,6 +234,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sb3r5")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qnjwd"]
+size = Vector3(1.9852, 1.0935, 4.75)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_msxov"]
 resource_name = "Mat_Tire_Rubber"
@@ -670,42 +675,68 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_72h7m")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_22ipv"]
-size = Vector3(1.9960938, 1.0727291, 4.848633)
-
 [node name="Sport_Coupe_Body" type="VehicleBody3D" unique_id=970374869]
+mass = 740.0
+script = ExtResource("1_vehicle_controller")
+giro_maximo = 0.55
+fuerza_motor = 360.0
+agarre_trasero = 1.3
 
 [node name="Sport_Coupe_Body" type="MeshInstance3D" parent="." unique_id=1951690716]
 mesh = SubResource("ArrayMesh_dr6ai")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=706557820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71425, -0.015000105)
+shape = SubResource("BoxShape3D_qnjwd")
+
 [node name="Wheel_FL" type="VehicleWheel3D" parent="." unique_id=1841413718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84999996, 0.33, -1.38)
+use_as_steering = true
 wheel_radius = 0.33
+wheel_friction_slip = 1.4
+suspension_stiffness = 48.0
+suspension_max_force = 6000.0
+damping_compression = 0.9
+damping_relaxation = 1.1
 
 [node name="Sport_Coupe_Wheel_FL" type="MeshInstance3D" parent="Wheel_FL" unique_id=1647491656]
 mesh = SubResource("ArrayMesh_gnx8g")
 
 [node name="Wheel_FR" type="VehicleWheel3D" parent="." unique_id=449633591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85000014, 0.33, -1.3799999)
+use_as_steering = true
 wheel_radius = 0.33
+wheel_friction_slip = 1.4
+suspension_stiffness = 48.0
+suspension_max_force = 6000.0
+damping_compression = 0.9
+damping_relaxation = 1.1
 
 [node name="Sport_Coupe_Wheel_FR" type="MeshInstance3D" parent="Wheel_FR" unique_id=621301293]
 mesh = SubResource("ArrayMesh_ywdtn")
 
 [node name="Wheel_RL" type="VehicleWheel3D" parent="." unique_id=1298352653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85000014, 0.33, 1.36)
+use_as_traction = true
 wheel_radius = 0.33
+wheel_friction_slip = 1.12
+suspension_stiffness = 48.0
+suspension_max_force = 6000.0
+damping_compression = 0.9
+damping_relaxation = 1.1
 
 [node name="Sport_Coupe_Wheel_RL" type="MeshInstance3D" parent="Wheel_RL" unique_id=391865874]
 mesh = SubResource("ArrayMesh_pbmnx")
 
 [node name="Wheel_RR" type="VehicleWheel3D" parent="." unique_id=91868029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.33, 1.3600001)
+use_as_traction = true
 wheel_radius = 0.33
+wheel_friction_slip = 1.12
+suspension_stiffness = 48.0
+suspension_max_force = 6000.0
+damping_compression = 0.9
+damping_relaxation = 1.1
 
 [node name="Sport_Coupe_Wheel_RR" type="MeshInstance3D" parent="Wheel_RR" unique_id=720392426]
 mesh = SubResource("ArrayMesh_pmftf")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=986879705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7261243, 0)
-shape = SubResource("BoxShape3D_22ipv")
